@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Route Finder Avoid Crime Area</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Safe Route Finder Avoid Crime Area</h1><p> Distances and risk values are made up.</p></header>
+<main>
+  <section class="panel">
+    <label>Start <select id="from"></select></label>
+    <label>Destination <select id="to"></select></label>
+    <label>Safety priority: <b id="pv">2</b>
+      <input id="penalty" type="range" min="0" max="5" value="2"></label>
+    <fieldset><legend>Areas to avoid, and their risk (0–10)</legend><div id="areas"></div></fieldset>
+    <label><input id="mst" type="checkbox"> Show minimum road network (Kruskal)</label>
+    <p id="total"></p>
+    <h2>Risk ranking (Quick Sort)</h2>
+    <ol id="rank"></ol>
+  </section>
+  <section>
+    <svg id="map" viewBox="0 0 600 420" role="img" aria-label="Road map"></svg>
+    <p class="key"><span class="s">Safer road</span> <span class="q">Shortest road</span></p>
+    <div id="result" aria-live="polite"></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
